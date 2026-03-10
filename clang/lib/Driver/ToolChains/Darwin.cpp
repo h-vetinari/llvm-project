@@ -327,9 +327,8 @@ void darwin::Linker::AddLinkArgs(Compilation &C, const ArgList &Args,
   // lld is built at the same revision as clang and statically links in
   // LLVM libraries, so it doesn't need libLTO.dylib.
   if (Version >= VersionTuple(133) && !LinkerIsLLD) {
-    // Search for libLTO in <InstalledDir>/../lib/libLTO.dylib
-    StringRef P = llvm::sys::path::parent_path(D.Dir);
-    SmallString<128> LibLTOPath(P);
+    // Search for libLTO in <InstalledDir>/lib/clang/<major>/lib/libLTO.dylib
+    SmallString<128> LibLTOPath(D.ResourceDir);
     llvm::sys::path::append(LibLTOPath, "lib");
     llvm::sys::path::append(LibLTOPath, "libLTO.dylib");
     CmdArgs.push_back("-lto_library");
