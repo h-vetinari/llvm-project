@@ -1,3 +1,11 @@
+set(deps)
+if(NOT CLANG_BUILT_STANDALONE)
+  list(APPEND deps
+    MLIRBuiltinLocationAttributesIncGen
+    MLIRBytecodeOpInterfaceIncGen
+  )
+endif()
+
 add_clang_library(MLIRCIR
   CIRAttrs.cpp
   CIRDialect.cpp
@@ -14,8 +22,7 @@ add_clang_library(MLIRCIR
   MLIRCIREnumsGen
   MLIRCIROpInterfacesIncGen
   MLIRCIRLoopOpInterfaceIncGen
-  MLIRBuiltinLocationAttributesIncGen
-  MLIRBytecodeOpInterfaceIncGen
+  ${deps}
 
   LINK_COMPONENTS
   TargetParser

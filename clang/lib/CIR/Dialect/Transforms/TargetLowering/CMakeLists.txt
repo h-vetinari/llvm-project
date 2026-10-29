@@ -1,3 +1,11 @@
+set(deps)
+if(NOT CLANG_BUILT_STANDALONE)
+  list(APPEND deps
+    MLIRBuiltinLocationAttributesIncGen
+    MLIRBytecodeOpInterfaceIncGen
+  )
+endif()
+
 add_clang_library(MLIRCIRTargetLowering
   CIRABIRewriteContext.cpp
   CIRCXXABI.cpp
@@ -11,8 +19,7 @@ add_clang_library(MLIRCIRTargetLowering
 
   DEPENDS
   clangBasic
-  MLIRBuiltinLocationAttributesIncGen
-  MLIRBytecodeOpInterfaceIncGen
+  ${deps}
 
   LINK_COMPONENTS
   TargetParser

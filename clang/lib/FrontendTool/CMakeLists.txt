@@ -20,22 +20,22 @@ set(link_libs
 set(deps)
 
 if(CLANG_ENABLE_CIR)
-  list(APPEND deps
-    MLIRBuiltinOpsIncGen
-  )
+  if(NOT CLANG_BUILT_STANDALONE)
+    list(APPEND deps
+      MLIRBuiltinLocationAttributesIncGen
+      MLIRBuiltinOpsIncGen
+      MLIRBuiltinTypeInterfacesIncGen
+    )
+  endif()
+
   list(APPEND link_libs
     clangCIRFrontendAction
     MLIRCIRTransforms
     MLIRIR
     MLIRPass
     )
-  list(APPEND deps
-    MLIRBuiltinLocationAttributesIncGen
-    MLIRBuiltinTypeInterfacesIncGen
-    )
 
-  include_directories(${LLVM_MAIN_SRC_DIR}/../mlir/include)
-  include_directories(${LLVM_BINARY_DIR}/tools/mlir/include)
+  include_directories(${CLANG_CIR_MLIR_INCLUDE_DIRS})
 endif()
 
 if(CLANG_ENABLE_STATIC_ANALYZER)
@@ -56,6 +56,5 @@ add_clang_library(clangFrontendTool
   )
 
 if(CLANG_ENABLE_CIR)
-  target_include_directories(clangFrontendTool PRIVATE ${LLVM_MAIN_SRC_DIR}/../mlir/include)
-  target_include_directories(clangFrontendTool PRIVATE ${LLVM_BINARY_DIR}/tools/mlir/include)
+  target_include_directories(clangFrontendTool PRIVATE ${CLANG_CIR_MLIR_INCLUDE_DIRS})
 endif()

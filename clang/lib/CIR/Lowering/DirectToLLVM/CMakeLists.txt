@@ -3,6 +3,14 @@ set(LLVM_LINK_COMPONENTS
   Support
   )
 
+set(deps)
+if(NOT CLANG_BUILT_STANDALONE)
+  list(APPEND deps
+    MLIRBuiltinLocationAttributesIncGen
+    MLIRBytecodeOpInterfaceIncGen
+  )
+endif()
+
 add_clang_library(clangCIRLoweringDirectToLLVM
   LowerToLLVM.cpp
   LowerToLLVMIR.cpp
@@ -13,9 +21,8 @@ add_clang_library(clangCIRLoweringDirectToLLVM
   CIRLowering
   MLIRCIREnumsGen
   MLIRCIROpsIncGen
-  MLIRBuiltinLocationAttributesIncGen
-  MLIRBytecodeOpInterfaceIncGen
   MLIRCIROpInterfacesIncGen
+  ${deps}
 
   LINK_LIBS
   clangCIRLoweringCommon

@@ -1,3 +1,19 @@
+set(deps)
+if(NOT CLANG_BUILT_STANDALONE)
+  list(APPEND deps
+    MLIRBuiltinLocationAttributesIncGen
+    MLIRBytecodeOpInterfaceIncGen
+    # CIR interface headers include generated core MLIR interfaces without
+    # linking all of their owning libraries.
+    MLIRCallInterfacesIncGen
+    MLIRControlFlowInterfacesIncGen
+    MLIRFunctionInterfacesIncGen
+    MLIRInferTypeOpInterfaceIncGen
+    MLIRLoopLikeInterfaceIncGen
+    MLIRSideEffectInterfacesIncGen
+  )
+endif()
+
 add_clang_library(MLIRCIRInterfaces
   ASTAttrInterfaces.cpp
   CIROpInterfaces.cpp
@@ -13,18 +29,9 @@ add_clang_library(MLIRCIRInterfaces
   MLIRCIRTypeInterfacesIncGen
   MLIRCIRLoopOpInterfaceIncGen
   MLIRCIROpInterfacesIncGen
-  MLIRBuiltinLocationAttributesIncGen
-  MLIRBytecodeOpInterfaceIncGen
   MLIRCIROpsIncGen
   MLIRCIRTypeConstraintsIncGen
-  # CIR interface headers include generated core MLIR interfaces without
-  # linking all of their owning libraries.
-  MLIRCallInterfacesIncGen
-  MLIRControlFlowInterfacesIncGen
-  MLIRFunctionInterfacesIncGen
-  MLIRInferTypeOpInterfaceIncGen
-  MLIRLoopLikeInterfaceIncGen
-  MLIRSideEffectInterfacesIncGen
+  ${deps}
 
   LINK_LIBS
   MLIRIR

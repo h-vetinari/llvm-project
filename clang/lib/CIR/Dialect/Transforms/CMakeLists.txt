@@ -1,5 +1,13 @@
 add_subdirectory(TargetLowering)
 
+set(deps)
+if(NOT CLANG_BUILT_STANDALONE)
+  list(APPEND deps
+    MLIRBuiltinLocationAttributesIncGen
+    MLIRBytecodeOpInterfaceIncGen
+  )
+endif()
+
 add_clang_library(MLIRCIRTransforms
   CallConvLoweringPass.cpp
   CIRCanonicalize.cpp
@@ -21,8 +29,7 @@ add_clang_library(MLIRCIRTransforms
 
   DEPENDS
   MLIRCIRPassIncGen
-  MLIRBuiltinLocationAttributesIncGen
-  MLIRBytecodeOpInterfaceIncGen
+  ${deps}
 
   LINK_COMPONENTS
   ABI

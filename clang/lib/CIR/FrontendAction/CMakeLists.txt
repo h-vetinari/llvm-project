@@ -6,6 +6,15 @@ set(LLVM_LINK_COMPONENTS
   Support
   )
 
+set(deps)
+if(NOT CLANG_BUILT_STANDALONE)
+  list(APPEND deps
+    MLIRBuiltinLocationAttributesIncGen
+    MLIRBytecodeOpInterfaceIncGen
+    MLIRBuiltinOpsIncGen
+  )
+endif()
+
 add_clang_library(clangCIRFrontendAction
   CIRGenAction.cpp
   CIRDiagnosticHandler.cpp
@@ -13,9 +22,7 @@ add_clang_library(clangCIRFrontendAction
   DEPENDS
   MLIRCIROpsIncGen
   MLIRCIROpInterfacesIncGen
-  MLIRBuiltinLocationAttributesIncGen
-  MLIRBytecodeOpInterfaceIncGen
-  MLIRBuiltinOpsIncGen
+  ${deps}
 
   LINK_LIBS
   clangAST

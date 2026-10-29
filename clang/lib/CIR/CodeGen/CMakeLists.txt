@@ -5,6 +5,14 @@ set(
   Support
 )
 
+set(deps)
+if(NOT CLANG_BUILT_STANDALONE)
+  list(APPEND deps
+    MLIRBuiltinLocationAttributesIncGen
+    MLIRBytecodeOpInterfaceIncGen
+  )
+endif()
+
 add_clang_library(clangCIR
   CIRDataLayoutSpec.cpp
   CIRGenerator.cpp
@@ -68,8 +76,7 @@ add_clang_library(clangCIR
   DEPENDS
   MLIRCIR
   MLIRCIROpInterfacesIncGen
-  MLIRBuiltinLocationAttributesIncGen
-  MLIRBytecodeOpInterfaceIncGen
+  ${deps}
 
   LINK_LIBS
   clangAST
