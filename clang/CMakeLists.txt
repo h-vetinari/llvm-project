@@ -196,17 +196,6 @@ if(CLANG_BUILT_STANDALONE)
   option(CLANG_ENABLE_CIR "Build ClangIR support into the compiler" OFF)
 endif()
 
-if(CLANG_ENABLE_CIR)
-  if (CLANG_BUILT_STANDALONE)
-    message(FATAL_ERROR
-      "ClangIR is not yet supported in the standalone build.")
-  endif()
-  if (NOT "mlir" IN_LIST LLVM_ENABLE_PROJECTS)
-    message(FATAL_ERROR
-      "Cannot build ClangIR without MLIR enabled")
-  endif()
-endif()
-
 include(CheckIncludeFile)
 check_include_file(sys/resource.h CLANG_HAVE_RLIMITS)
 
